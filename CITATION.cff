@@ -10,7 +10,7 @@ authors:
     affiliation: "University of Genoa"
 date-released: 2026-12-26
 license: MIT
-repository-code: "https://github.com/MAHSA_GITHUB_USER/microgrid-fdi-attack-detection"
+repository-code: "https://github.com/MahsaMirzaei1997/microgrid-fdi-attack-detection"
 keywords:
   - "cyber-physical systems"
   - "false data injection"
