@@ -1,0 +1,26 @@
+# Python dependencies for the attack-generation and detection code.
+# Tested on Python 3.10+ inside the `labenv1` virtual environment, the same
+# environment used for the companion testbed repository.
+#
+# pandapower is pinned because the state-estimation measurement API and the
+# bus-power sign convention are version-sensitive; the convention was verified
+# empirically on 3.4.0 in the companion testbed repository.
+
+# --- core: attack generation + machine-learning detection ---
+pandapower==3.4.0      # power flow + WLS state estimation (attack regeneration)
+numba>=0.59            # required by pandapower's state-estimation solver
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3      # logistic regression, random forest, metrics
+matplotlib>=3.7
+tqdm>=4.65
+joblib>=1.3            # saves/loads the live-demo random forest
+
+# --- optional: temporal (LSTM) detector in detection/train_phase5.py ---
+# The LSTM is skipped automatically if PyTorch is not installed.
+# torch>=2.0
+
+# --- optional: real-time demo in live_demo/ (Linux only) ---
+# Reads/writes the POSIX shared-memory bridge created by the C subscriber.
+# posix_ipc>=1.1
