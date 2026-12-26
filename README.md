@@ -110,7 +110,7 @@ python3 attack/generate_manifold_aware_attack.py "$CLEAN" --seed 42
 python3 detection/train_phase5.py                Master_Microgrid_Spatial_Graph_replay_labeled.csv --tag replay
 
 # null-attack control
-python3 attack/null_attack_gen.py                "$CLEAN" --seed 42
+python3 attack/null_attack_gen.py                "$CLEAN" --null --seed 42
 ```
 
 **Command path**

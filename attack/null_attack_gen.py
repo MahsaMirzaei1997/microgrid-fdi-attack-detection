@@ -1,25 +1,22 @@
-"""Phase-4 poisoned-dataset generator — REALISTIC (Route A): adds measurement noise.
+"""null_attack_gen.py — NULL-ATTACK CONTROL (examiner M2): reconstruction + noise, zero displacement.
 
-Identical science to generate_poisoned_parallel.py (physics-consistent stealthy attacks,
-real J recomputation, all three non-slack buses, diversity, 30/70 balance, published
-dataset never modified, per-row reproducible seeding), with ONE change:
+This is the control for the physics-consistent measurement attack. It runs the SAME pipeline
+as generate_poisoned_realistic.py (per-row WLS re-estimation with realistic measurement noise,
+all three non-slack buses, a 30/70 balance, reproducible seeding, the published dataset never
+modified) but with the forged displacement set to ZERO on the selected rows: the "attacked"
+rows are pushed through the same reconstruction and noise as a real attack, yet nothing is
+actually moved.
 
-    The forged measurement vector is no longer noiseless. We add Gaussian measurement
-    noise with the SAME per-measurement standard deviations the Phase-1 clean rows use
-    (STD_VEC) BEFORE running WLS estimation. The attacked chi-squared statistic J then
-    follows the same chi-squared(dof=14) distribution as the clean rows (mean ~14),
-    instead of sitting at ~0.
+Why it matters: it isolates whether a detector reacts to the attack itself or merely to the
+reconstruction/noise footprint of the pipeline. If these null rows are flagged at little more
+than the clean false-alarm rate, the detector is responding to the genuine displacement, not
+to an artefact of how the attacked rows were generated.
 
-Why: the previous noiseless construction left attacked rows with J~0 while clean rows
-have J~14, which is a trivial "noise-deficiency" giveaway that a real attacker would
-avoid by adding noise. With this change the attack is realistic AND stronger: chi-squared
-now flags attacked rows at the SAME ~5% rate as clean rows, so it has NO power to tell
-them apart. This also forces the Phase-5 ML detector to learn the fundamental signal
-(exogenous / spatial / temporal mismatch), not the J artifact.
+Run it with --null; without --null it produces the ordinary poisoned dataset instead.
 
 Usage
 -----
-    python3 generate_poisoned_realistic.py <clean.csv> [--attack-frac 0.30] [--seed 42]
+    python3 null_attack_gen.py <clean.csv> --null [--attack-frac 0.30] [--seed 42]
         [--workers 0] [--limit N] [--sample-rows N]
 
 Authors: Ehsan Etesami and Mahsa Mirzaei, University of Genoa.

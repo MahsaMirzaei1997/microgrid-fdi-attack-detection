@@ -1,8 +1,8 @@
 """Phase-4 poisoned-dataset generator — REALISTIC (Route A): adds measurement noise.
 
-Identical science to generate_poisoned_parallel.py (physics-consistent stealthy attacks,
-real J recomputation, all three non-slack buses, diversity, 30/70 balance, published
-dataset never modified, per-row reproducible seeding), with ONE change:
+Physics-consistent stealthy attacks (real J recomputation, all three non-slack buses,
+attack diversity, a 30/70 attacked/clean balance, per-row reproducible seeding, and the
+published dataset never modified). The key refinement over a noiseless construction:
 
     The forged measurement vector is no longer noiseless. We add Gaussian measurement
     noise with the SAME per-measurement standard deviations the Phase-1 clean rows use
